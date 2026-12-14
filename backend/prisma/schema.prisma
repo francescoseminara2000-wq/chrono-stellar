@@ -196,6 +196,7 @@ model StoreSettings {
   customCursorClickEffect     String?  @default("botanical")
   customCursorSpriteUrl       String?  @db.Text
   customCursorActiveInAdmin   Boolean? @default(false)
+  showcaseMode                Boolean? @default(false)
 }
 
 model Transaction {

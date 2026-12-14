@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Gift, Download, Mail, CheckCircle2, Copy, Sparkles, Send, ShieldCheck, Heart } from 'lucide-react';
+import { Gift, Download, Mail, CheckCircle2, Copy, Sparkles, Send, ShieldCheck, Heart, Eye } from 'lucide-react';
 import { useAppState } from '../store/useAppState';
 import { useAuthStore } from '../store/useAuthStore';
+import { Link } from 'react-router-dom';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
 
@@ -45,6 +46,10 @@ export const GiftCards: React.FC = () => {
 
     const handleBuy = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (settings?.showcaseMode) {
+            setError("Modalità Vetrina attiva: l'acquisto di buoni regalo è temporaneamente sospeso.");
+            return;
+        }
         setError(null);
 
         if (effectiveAmount < 5) {
@@ -119,6 +124,25 @@ export const GiftCards: React.FC = () => {
                     </p>
                 </div>
 
+                {settings?.showcaseMode ? (
+                    <div className="bg-white rounded-3xl p-8 sm:p-12 shadow-sm border border-slate-200 max-w-2xl mx-auto text-center">
+                        <div className="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                            <Eye className="w-8 h-8" />
+                        </div>
+                        <h2 className="text-2xl font-extrabold text-slate-900 mb-3">
+                            Acquisto Buoni Regalo Temporaneamente Sospeso
+                        </h2>
+                        <p className="text-slate-600 text-sm sm:text-base mb-6">
+                            Il negozio è attualmente in <strong>Modalità Vetrina</strong>. Puoi continuare a consultare i nostri prodotti, ma al momento non è possibile procedere con l&apos;acquisto di buoni regalo o articoli.
+                        </p>
+                        <Link
+                            to="/shop"
+                            className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-nature-900 text-white font-bold text-sm hover:bg-nature-800 transition-colors"
+                        >
+                            Torna al Catalogo
+                        </Link>
+                    </div>
+                ) : (
                 <AnimatePresence mode="wait">
                     {purchasedCard ? (
                         /* Success View */
@@ -524,6 +548,7 @@ export const GiftCards: React.FC = () => {
                         </div>
                     )}
                 </AnimatePresence>
+                )}
             </div>
         </div>
     );

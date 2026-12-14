@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Scale, Plus, Minus, Check } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
+import { useAppState } from '../store/useAppState';
 import { Link } from 'react-router-dom';
 import { sanitizeImageUrl } from '../utils/imageUrl';
 
@@ -29,6 +30,7 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product, onWeightSelect, onUnitSelect, viewMode = 'grid' }) => {
     const { items, addItem, updateQuantity, updateItemUnit } = useCartStore();
+    const showcaseMode = useAppState((state) => state.settings?.showcaseMode);
 
     const cartItem = items.find(i => i.id === product.id);
     const [selectedUnit, setSelectedUnit] = React.useState<'KG' | 'PZ' | 'BOX'>(
@@ -114,6 +116,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onWeightSelec
                 </div>
 
                 {/* Action button */}
+                {!showcaseMode && (
                 <div className="shrink-0 flex items-center justify-end pl-1">
                     {selectedUnit === 'KG' ? (
                         <button
@@ -168,6 +171,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onWeightSelec
                         )
                     )}
                 </div>
+                )}
             </motion.div>
         );
     }
@@ -292,6 +296,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onWeightSelec
                     </div>
 
                     {/* Actions */}
+                    {!showcaseMode && (
                     <div className="flex-shrink-0 w-full sm:w-auto flex justify-end shrink-0">
                         {selectedUnit === 'KG' ? (
                             <button
@@ -353,6 +358,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onWeightSelec
                             )
                         )}
                     </div>
+                    )}
                 </div>
             </div>
         </motion.div>

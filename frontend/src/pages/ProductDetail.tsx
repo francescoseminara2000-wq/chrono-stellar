@@ -3,7 +3,7 @@ import { trackProductVisit } from '../hooks/useAnalyticsTracker';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useCartStore } from '../store/useCartStore';
 import {
-    ArrowLeft, ChefHat, ShoppingBasket, Scale, Plus, Minus,
+    ArrowLeft, Eye, ChefHat, ShoppingBasket, Scale, Plus, Minus,
     Leaf, Info, Share2, CornerDownRight, ShieldCheck, ChevronDown,
     ChevronLeft, ChevronRight, Maximize2, X, Images
 } from 'lucide-react';
@@ -41,6 +41,7 @@ export const ProductDetail = () => {
     const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const { items, addItem, updateQuantity, updateItemUnit } = useCartStore();
+    const showcaseMode = useAppState((state) => state.settings?.showcaseMode);
     const [selectedProductForWeight, setSelectedProductForWeight] = useState<Product | null>(null);
     const [selectedProductForUnit, setSelectedProductForUnit] = useState<Product | null>(null);
     const [isShareModalOpen, setIsShareModalOpen] = useState(false);
@@ -497,6 +498,15 @@ export const ProductDetail = () => {
                             )}
 
                             {/* Action Button */}
+                            {showcaseMode ? (
+                                <div className="p-4 rounded-2xl bg-slate-100 border border-slate-200 flex items-center gap-3 text-slate-700">
+                                    <Eye size={20} className="text-amber-600 shrink-0" />
+                                    <div>
+                                        <p className="font-bold text-sm text-slate-900">Solo Visualizzazione (Modalità Vetrina)</p>
+                                        <p className="text-xs text-slate-600">Gli acquisti online sono temporaneamente sospesi.</p>
+                                    </div>
+                                </div>
+                            ) : (
                             <div className="space-y-2.5">
                                 {selectedUnit === 'KG' ? (
                                     <button
@@ -562,6 +572,7 @@ export const ProductDetail = () => {
                                     <span>Importo verificato con scontrino alla pesatura prima della consegna</span>
                                 </p>
                             </div>
+                            )}
                         </div>
 
                         {/* Natural Flowing Description */}
@@ -685,7 +696,12 @@ export const ProductDetail = () => {
                     </div>
 
                     <div className="flex-1">
-                        {selectedUnit === 'KG' ? (
+                        {showcaseMode ? (
+                            <div className="w-full bg-slate-100 text-slate-700 py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border border-slate-200">
+                                <Eye size={15} className="text-amber-600 shrink-0" />
+                                <span>Solo Vetrina</span>
+                            </div>
+                        ) : selectedUnit === 'KG' ? (
                             <button
                                 type="button"
                                 onClick={() => setSelectedProductForWeight(product)}

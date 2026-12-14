@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useCartStore } from '../store/useCartStore';
 import { useAuthStore } from '../store/useAuthStore';
 import { useAppState } from '../store/useAppState';
-import { Truck, Store, LogIn, User, ShoppingBag, Scale, AlertTriangle, X as XIcon, Clock, CreditCard, CheckCircle2, Tag, Package, Sparkles, MapPin } from 'lucide-react';
+import { Truck, Store, Eye, LogIn, User, ShoppingBag, Scale, AlertTriangle, X as XIcon, Clock, CreditCard, CheckCircle2, Tag, Package, Sparkles, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useToastStore } from '../store/useToastStore';
 
@@ -738,6 +738,28 @@ export const Checkout = () => {
                         </div>
                     </div>
                 )}
+            </div>
+        );
+    }
+
+    if (settings?.showcaseMode) {
+        return (
+            <div className="max-w-3xl mx-auto px-4 py-12 md:py-20">
+                <div className="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-100 text-center">
+                    <div className="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <Eye size={32} />
+                    </div>
+                    <h1 className="font-script text-3xl md:text-4xl text-nature-900 mb-3">Modalità Vetrina Attiva</h1>
+                    <p className="text-gray-600 text-sm md:text-base mb-8">
+                        Il checkout e gli acquisti sono temporaneamente sospesi. Puoi comunque continuare a consultare tutti i prodotti del negozio.
+                    </p>
+                    <Link
+                        to="/shop"
+                        className="inline-block bg-nature-900 text-white font-bold px-8 py-3.5 rounded-xl hover:bg-nature-800 transition-colors shadow-lg"
+                    >
+                        Torna al Catalogo
+                    </Link>
+                </div>
             </div>
         );
     }

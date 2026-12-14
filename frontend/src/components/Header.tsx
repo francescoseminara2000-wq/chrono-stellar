@@ -559,50 +559,55 @@ export const Header = () => {
                                 isPushLoading={isPushLoading}
                             />
 
-                            <div className="w-px bg-emerald-200/80 transition-all duration-300 self-stretch my-1.5 mx-0.5"></div>
+{!settings?.showcaseMode && (
+                                <>
+                                    <div className="w-px bg-emerald-200/80 transition-all duration-300 self-stretch my-1.5 mx-0.5"></div>
 
-                            {/* Carrello in evidenza con pulsante circolare verde smeraldo */}
-                            <Link 
-                                to="/cart" 
-                                className={`relative flex items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white shadow-xs hover:shadow-md transition-all group shrink-0 ${
-                                    isScrolled ? 'w-9 h-9' : 'w-10 h-10'
-                                }`}
-                                title="Carrello"
-                            >
-                                <motion.div whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.92 }} className="flex items-center justify-center text-white">
-                                    <ShoppingBasket size={isScrolled ? 18 : 20} className="text-white transition-transform group-hover:rotate-[-6deg]" />
-                                </motion.div>
-                                <AnimatePresence>
-                                    {itemCount > 0 && (
-                                        <motion.span
-                                            initial={{ scale: 0 }}
-                                            animate={{ scale: 1 }}
-                                            exit={{ scale: 0 }}
-                                            className="absolute -top-1 -right-1 bg-fruit-500 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md border-2 border-white select-none pointer-events-none"
-                                        >
-                                            {itemCount}
-                                        </motion.span>
-                                    )}
-                                </AnimatePresence>
-                            </Link>
+                                    {/* Carrello in evidenza con pulsante circolare verde smeraldo */}
+                                    <Link 
+                                        to="/cart" 
+                                        className={`relative flex items-center justify-center rounded-full bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white shadow-xs hover:shadow-md transition-all group shrink-0 ${
+                                            isScrolled ? 'w-9 h-9' : 'w-10 h-10'
+                                        }`}
+                                        title="Carrello"
+                                    >
+                                        <motion.div whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.92 }} className="flex items-center justify-center text-white">
+                                            <ShoppingBasket size={isScrolled ? 18 : 20} className="text-white transition-transform group-hover:rotate-[-6deg]" />
+                                        </motion.div>
+                                        <AnimatePresence>
+                                            {itemCount > 0 && (
+                                                <motion.span
+                                                    initial={{ scale: 0 }}
+                                                    animate={{ scale: 1 }}
+                                                    exit={{ scale: 0 }}
+                                                    className="absolute -top-1 -right-1 bg-fruit-500 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md border-2 border-white select-none pointer-events-none"
+                                                >
+                                                    {itemCount}
+                                                </motion.span>
+                                            )}
+                                        </AnimatePresence>
+                                    </Link>
+                                </>
+                            )}
                         </div>
                     </div>
 
                     {/* Mobile Actions: Cart & Burger */}
                     <div className="md:hidden flex items-center gap-3 relative z-50 pr-2">
-                        {/* Mobile Cart */}
-                        <Link to="/cart" className="relative p-2 text-nature-900">
-                            <ShoppingBasket size={24} />
-                            {itemCount > 0 && (
-                                <motion.span
-                                    initial={{ scale: 0 }}
-                                    animate={{ scale: 1 }}
-                                    className="absolute -top-1 -right-1 bg-fruit-500 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md border-2 border-white select-none pointer-events-none"
-                                >
-                                    {itemCount}
-                                </motion.span>
-                            )}
-                        </Link>
+{!settings?.showcaseMode && (
+                            <Link to="/cart" className="relative p-2 text-nature-900">
+                                <ShoppingBasket size={24} />
+                                {itemCount > 0 && (
+                                    <motion.span
+                                        initial={{ scale: 0 }}
+                                        animate={{ scale: 1 }}
+                                        className="absolute -top-1 -right-1 bg-fruit-500 text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-md border-2 border-white select-none pointer-events-none"
+                                    >
+                                        {itemCount}
+                                    </motion.span>
+                                )}
+                            </Link>
+                        )}
 
                         {/* Burger Toggle */}
                         <motion.button
@@ -720,29 +725,31 @@ export const Header = () => {
                                 <ChevronRight size={20} className="text-gray-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
                             </Link>
 
-                            <Link
-                                to="/cart"
-                                onClick={() => setIsMenuOpen(false)}
-                                className="flex items-center justify-between p-4 rounded-2xl bg-gray-50/70 hover:bg-purple-50/60 border border-gray-150 hover:border-purple-200 transition-all group shadow-2xs"
-                            >
-                                <div className="flex items-center gap-3.5">
-                                    <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform">
-                                        <ShoppingBasket size={22} />
+{!settings?.showcaseMode && (
+                                <Link
+                                    to="/cart"
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="flex items-center justify-between p-4 rounded-2xl bg-gray-50/70 hover:bg-purple-50/60 border border-gray-150 hover:border-purple-200 transition-all group shadow-2xs"
+                                >
+                                    <div className="flex items-center gap-3.5">
+                                        <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 text-white flex items-center justify-center shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                                            <ShoppingBasket size={22} />
+                                        </div>
+                                        <div>
+                                            <span className="font-black text-base text-gray-900 block flex items-center gap-2">
+                                                Il Tuo Carrello
+                                                {itemCount > 0 && (
+                                                    <span className="px-2.5 py-0.5 bg-emerald-600 text-white font-black text-xs rounded-full shadow-2xs">
+                                                        {itemCount} {itemCount === 1 ? 'art.' : 'art.'}
+                                                    </span>
+                                                )}
+                                            </span>
+                                            <span className="text-xs text-gray-400 font-medium block">Controlla i prodotti selezionati</span>
+                                        </div>
                                     </div>
-                                    <div>
-                                        <span className="font-black text-base text-gray-900 block flex items-center gap-2">
-                                            Il Tuo Carrello
-                                            {itemCount > 0 && (
-                                                <span className="px-2.5 py-0.5 bg-emerald-600 text-white font-black text-xs rounded-full shadow-2xs">
-                                                    {itemCount} {itemCount === 1 ? 'art.' : 'art.'}
-                                                </span>
-                                            )}
-                                        </span>
-                                        <span className="text-xs text-gray-400 font-medium block">Controlla i prodotti selezionati</span>
-                                    </div>
-                                </div>
-                                <ChevronRight size={20} className="text-gray-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all" />
-                            </Link>
+                                    <ChevronRight size={20} className="text-gray-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all" />
+                                </Link>
+                            )}
                         </div>
 
                         {/* Enlarged Prominent Interactive User Box */}

@@ -6,7 +6,7 @@ import {
     Plus, Edit2, X, Tag, CreditCard, Scale,
     Image as ImageIcon, Compass, ArrowUp, ArrowDown,
     ExternalLink, BookOpen, CheckCircle2, Sparkles, MousePointer, Gauge, Clock, Play, Sliders, Type,
-    Bold, MoveVertical, Smartphone, Monitor, RotateCcw
+    Bold, MoveVertical, Smartphone, Monitor, RotateCcw, Eye, ShoppingBag
 } from 'lucide-react';
 import { AppleLoader } from '../../components/ui/AppleLoader';
 import { useToastStore } from '../../store/useToastStore';
@@ -117,7 +117,8 @@ export const SettingsManager = () => {
         customCursorClickEffect: 'botanical' as 'botanical' | 'fruits' | 'ripple' | 'sparkles' | 'hearts' | 'fireworks' | 'none',
         customCursorSpriteUrl: null as string | null,
         customCursorColor: '#16a34a',
-        customCursorActiveInAdmin: false
+        customCursorActiveInAdmin: false,
+        showcaseMode: false
     });
 
     // --- Navigation Management State ---
@@ -271,7 +272,8 @@ export const SettingsManager = () => {
                 customCursorSpriteUrl: data.customCursorSpriteUrl || null,
                 customCursorClickEffect: (data.customCursorClickEffect || 'botanical') as any,
                 customCursorColor: data.customCursorColor || '#16a34a',
-                customCursorActiveInAdmin: Boolean(data.customCursorActiveInAdmin)
+                customCursorActiveInAdmin: Boolean(data.customCursorActiveInAdmin),
+                showcaseMode: Boolean(data.showcaseMode)
             });
         }
     };
@@ -443,6 +445,33 @@ export const SettingsManager = () => {
             ...DEFAULT_WA_TEMPLATES
         }));
         addToast('Template WhatsApp ripristinati con i testi predefiniti! Clicca su Salva Template per confermare.', 'info');
+    };
+
+    const handleToggleShowcaseMode = async () => {
+        const nextVal = !formData.showcaseMode;
+        setFormData(prev => ({ ...prev, showcaseMode: nextVal }));
+        try {
+            const res = await fetch(`${API_URL}/api/admin/settings`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ showcaseMode: nextVal })
+            });
+            if (res.ok) {
+                refreshGlobalSettings();
+                addToast(
+                    nextVal
+                        ? 'Modalità Vetrina attivata: tutti gli acquisti sono temporaneamente bloccati.'
+                        : 'Modalità Vetrina disattivata: gli acquisti sono nuovamente attivi.',
+                    nextVal ? 'info' : 'success'
+                );
+            } else {
+                setFormData(prev => ({ ...prev, showcaseMode: !nextVal }));
+                addToast('Errore durante l\'aggiornamento della Modalità Vetrina.', 'error');
+            }
+        } catch (err) {
+            setFormData(prev => ({ ...prev, showcaseMode: !nextVal }));
+            addToast('Errore di connessione.', 'error');
+        }
     };
 
     const handleSettingsSubmit = async (e: React.FormEvent) => {
@@ -1258,6 +1287,51 @@ export const SettingsManager = () => {
 
                 {activeTab === 'general' && (
                     <form onSubmit={handleSettingsSubmit} className="space-y-8 animate-in fade-in duration-300">
+                        {/* Modalità Vetrina (Blocca Acquisti) */}
+                        <div className={`rounded-3xl p-6 md:p-8 shadow-sm border-2 transition-all ${
+                            formData.showcaseMode
+                                ? 'bg-amber-50/90 border-amber-400 shadow-amber-100'
+                                : 'bg-white border-gray-100'
+                        }`}>
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div className="flex items-start gap-4">
+                                    <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
+                                        formData.showcaseMode
+                                            ? 'bg-amber-500 text-white shadow-md shadow-amber-200'
+                                            : 'bg-emerald-50 text-emerald-700'
+                                    }`}>
+                                        {formData.showcaseMode ? <Eye size={24} /> : <ShoppingBag size={24} />}
+                                    </div>
+                                    <div>
+                                        <div className="flex items-center gap-2.5 flex-wrap">
+                                            <h3 className="text-xl font-bold text-gray-900">Modalità Vetrina (Blocca Acquisti)</h3>
+                                            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ${
+                                                formData.showcaseMode
+                                                    ? 'bg-amber-500 text-white'
+                                                    : 'bg-emerald-100 text-emerald-800'
+                                            }`}>
+                                                {formData.showcaseMode ? 'Solo Vetrina Attiva' : 'Acquisti Attivi'}
+                                            </span>
+                                        </div>
+                                        <p className="text-sm text-gray-600 mt-1">
+                                            Se attivo, il negozio diventa esclusivamente una vetrina di consultazione: vengono bloccati temporaneamente carrello, checkout, ordini e acquisto di buoni regalo.
+                                        </p>
+                                    </div>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={handleToggleShowcaseMode}
+                                    className={`px-5 py-3 rounded-2xl font-bold text-sm transition-all shrink-0 cursor-pointer shadow-sm active:scale-95 ${
+                                        formData.showcaseMode
+                                            ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-200'
+                                            : 'bg-gray-900 hover:bg-gray-800 text-white'
+                                    }`}
+                                >
+                                    {formData.showcaseMode ? 'Riattiva Acquisti' : 'Blocca Acquisti (Vetrina)'}
+                                </button>
+                            </div>
+                        </div>
+
                         {/* Identità */}
                         <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100">
                             <h3 className="text-xl font-bold mb-6 flex items-center gap-2 text-purple-600"><Globe size={20} /> Identità del Sito</h3>

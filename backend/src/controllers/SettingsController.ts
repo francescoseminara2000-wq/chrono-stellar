@@ -49,7 +49,8 @@ export class SettingsController {
             `ALTER TABLE StoreSettings ADD COLUMN customCursorColor VARCHAR(50) DEFAULT '#16a34a'`,
             `ALTER TABLE StoreSettings ADD COLUMN customCursorActiveInAdmin TINYINT(1) DEFAULT 0`,
             `ALTER TABLE StoreSettings ADD COLUMN customCursorClickEffect VARCHAR(50) DEFAULT 'botanical'`,
-            `ALTER TABLE StoreSettings ADD COLUMN customCursorSpriteUrl TEXT`
+            `ALTER TABLE StoreSettings ADD COLUMN customCursorSpriteUrl TEXT`,
+            `ALTER TABLE StoreSettings ADD COLUMN showcaseMode TINYINT(1) DEFAULT 0`
         ];
 
         for (const statement of sqlStatements) {
@@ -303,6 +304,9 @@ export class SettingsController {
             }
             if (req.body.customCursorSpriteUrl !== undefined) {
                 updateData.customCursorSpriteUrl = req.body.customCursorSpriteUrl ? String(req.body.customCursorSpriteUrl) : null;
+            }
+            if (req.body.showcaseMode !== undefined) {
+                updateData.showcaseMode = Boolean(req.body.showcaseMode);
             }
 
             const updatedSettings = await prisma.storeSettings.update({

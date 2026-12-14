@@ -67,6 +67,7 @@ export interface StoreSettings {
     customCursorActiveInAdmin?: boolean;
     customCursorClickEffect?: 'botanical' | 'fruits' | 'ripple' | 'sparkles' | 'hearts' | 'fireworks' | 'none';
     customCursorSpriteUrl?: string | null;
+    showcaseMode?: boolean;
 }
 
 export interface CursorPreviewState {

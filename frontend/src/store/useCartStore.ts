@@ -1,3 +1,4 @@
+import { useAppState } from './useAppState';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
@@ -34,6 +35,7 @@ export const useCartStore = create<CartState>()(
             items: [],
 
             addItem: (product, quantity) => {
+                if (useAppState.getState().settings?.showcaseMode) return;
                 set((state) => {
                     const existing = state.items.find((i) => i.id === product.id);
                     if (existing) {

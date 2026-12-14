@@ -14,6 +14,13 @@ export class OrderController {
 
     async create(req: Request, res: Response) {
         try {
+            const settings = await prisma.storeSettings.findFirst();
+            if (settings?.showcaseMode) {
+                return res.status(403).json({
+                    error: 'Il negozio è attualmente in modalità vetrina. Gli acquisti sono temporaneamente sospesi.'
+                });
+            }
+
             const { userId, items, paymentMethod, deliveryMethod, shippingAddress, deliveryNotes, customerName, customerEmail, shippingCost, customerPhone, latitude, longitude, scheduledDate, scheduledTime, registerUser, street, civic, city, zipCode, useWallet, couponCode } = req.body;
 
             // Validate minimal guest info

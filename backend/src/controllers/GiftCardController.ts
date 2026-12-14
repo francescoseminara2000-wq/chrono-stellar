@@ -14,6 +14,13 @@ export class GiftCardController {
      */
     async buy(req: Request, res: Response) {
         try {
+            const settings = await prisma.storeSettings.findFirst();
+            if (settings?.showcaseMode) {
+                return res.status(403).json({
+                    error: 'Il negozio è attualmente in modalità vetrina. L\'acquisto di buoni regalo è temporaneamente sospeso.'
+                });
+            }
+
             const {
                 amountCents,
                 buyerName,
